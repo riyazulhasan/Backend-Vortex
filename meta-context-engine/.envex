@@ -1,0 +1,30 @@
+# VORTEX Meta Context Engine Configuration
+# Database Configuration
+DATABASE_URL=postgres://riyazul:qazplmq1w2e3r4@127.0.0.1:5432/vortex_db
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_NAME=vortex_db
+DB_USER=riyazul
+DB_PASSWORD=qazplmq1w2e3r4
+
+# Service Configuration
+PORT=3001
+NODE_ENV=development
+
+# CORS Configuration
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000,http://192.168.1.60:3000,http://192.168.1.60:3004,http://192.168.1.60:8080,http://192.168.1.60:3009,http://localhost:3004,http://localhost:8080,http://localhost:3009,http://127.0.0.1:3004,http://127.0.0.1:8080,http://127.0.0.1:3009
+
+# OpenAI Configuration
+OPENAI_API_KEY=your-openai-api-key-here
+OPENAI_MODEL=gpt-4
+OPENAI_MAX_TOKENS=4000
+
+# Redis Configuration
+REDIS_URL=redis://localhost:6379
+REDIS_HOST=localhost
+REDIS_PORT=6379
+
+# Logging Configuration
+LOG_LEVEL=info
+DEBUG=true
+VERBOSE_LOGGING=true

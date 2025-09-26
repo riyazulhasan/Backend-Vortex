@@ -1,3 +1,4 @@
+import 'dotenv/config';
 import express from 'express';
 import cors from 'cors';
 import bcrypt from 'bcryptjs';
@@ -29,16 +30,32 @@ const corsOptions = {
       'http://localhost:3009',
       'http://127.0.0.1:3004',
       'http://127.0.0.1:8080',
-      'http://127.0.0.1:3009'
+      'http://127.0.0.1:3009',
+      // Additional origins for debugging
+      'http://192.168.1.60:3001',
+      'http://192.168.1.60:3002',
+      'http://192.168.1.60:3003',
+      'http://192.168.1.60:3005',
+      'http://192.168.1.60:3006',
+      'http://192.168.1.60:3007',
+      'http://192.168.1.60:3008',
+      'http://192.168.1.60:3010',
+      'http://192.168.1.60:3011',
+      'http://192.168.1.60:8081',
+      'http://192.168.1.60:8090'
     ];
     
     // Normalize origin by removing trailing slash for comparison
     const normalizedOrigin = origin.endsWith('/') ? origin.slice(0, -1) : origin;
     
+    console.log('CORS check - Origin:', origin, 'Normalized:', normalizedOrigin);
+    
     if (allowedOrigins.includes(normalizedOrigin)) {
+      console.log('CORS allowed for origin:', normalizedOrigin);
       callback(null, true);
     } else {
       console.log('CORS blocked origin:', origin, 'normalized:', normalizedOrigin);
+      console.log('Allowed origins:', allowedOrigins);
       callback(new Error('Not allowed by CORS'), false);
     }
   },
@@ -53,7 +70,9 @@ const corsOptions = {
     'Access-Control-Request-Method',
     'Access-Control-Request-Headers',
     'Cache-Control',
-    'Pragma'
+    'Pragma',
+    'User-Agent',
+    'Referer'
   ],
   exposedHeaders: ['Authorization'],
   optionsSuccessStatus: 200,
@@ -199,6 +218,8 @@ app.post('/login', async (req, res) => {
 
     // Get user by email
     const user = await userManager.getUserByEmail(email);
+    //console.log('User:', user);
+    console.log('User:', user);
     if (!user) {
       return res.status(401).json({ 
         success: false, 
