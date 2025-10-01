@@ -487,7 +487,7 @@ app.post('/verify', async (req, res) => {
         error: 'Invalid token' 
       });
     }
-
+    console.log('Token verification successful with decoded:', decoded);
     res.json({
       success: true,
       data: {
@@ -495,6 +495,7 @@ app.post('/verify', async (req, res) => {
         user: decoded
       }
     });
+    console.log('Token verification successful with res.json');
   } catch (error: any) {
     console.error('Token verification error:', error);
     res.status(500).json({ 

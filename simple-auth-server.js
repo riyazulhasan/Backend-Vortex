@@ -248,7 +248,7 @@ app.post('/verify', (req, res) => {
     }
     
     const decoded = jwt.verify(token, JWT_ACCESS_SECRET);
-    
+    console.log('Token verification successful with decoded:', decoded);
     res.json({
       success: true,
       data: {
@@ -262,6 +262,7 @@ app.post('/verify', (req, res) => {
         }
       }
     });
+    console.log('Token verification successful with res.json');
   } catch (error) {
     res.json({
       success: true,
