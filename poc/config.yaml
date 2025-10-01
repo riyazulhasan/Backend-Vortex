@@ -1,0 +1,102 @@
+# VORTEX PoC Configuration
+# Central configuration for all PoC tests
+
+# Cluster and Infrastructure
+cluster:
+  url: "http://localhost:3000"  # VORTEX API gateway
+  namespace: "vortex"
+  timeout: 300  # seconds
+
+# Service endpoints
+services:
+  router: "http://localhost:3001"
+  mcp: "http://localhost:3002"
+  rag: "http://localhost:3003"
+  auth: "http://localhost:3004"
+  meta_compiler: "http://localhost:3005"
+  optimization: "http://localhost:3006"
+  unified_plugin_host: "http://localhost:3007"
+
+# Test tenants and data
+tenants:
+  - name: "demo"
+    id: "demo-tenant-001"
+    budget_usd: 100.0
+  - name: "staging"
+    id: "staging-tenant-002"
+    budget_usd: 50.0
+
+# Model providers and costs (per 1M tokens)
+providers:
+  openai:
+    gpt-4: 30.0  # $30 per 1M tokens
+    gpt-3.5-turbo: 2.0
+  anthropic:
+    claude-3-opus: 75.0
+    claude-3-sonnet: 15.0
+  groq:
+    llama-3-70b: 0.59
+    mixtral-8x7b: 0.27
+
+# PoC-specific configurations
+pocs:
+  swe_delivery:
+    swb_bench_cases: 10
+    live_repos: ["fastapi", "langchain"]
+    max_interventions: 1
+    cost_reduction_target: 0.25  # 25% cheaper than competitor
+    
+  rag_qa:
+    questions_count: 100
+    accuracy_target: 0.80
+    hallucination_max: 0.05
+    recall_at_10_target: 0.85
+    latency_p95_max: 2.5  # seconds
+    
+  memory_mesh:
+    soak_duration_hours: 4
+    target_qps: 10000
+    rpo_max: 1  # seconds
+    rto_max: 60  # seconds
+    
+  router:
+    ttfb_p95_max: 0.3  # seconds
+    error_ratio_max: 0.005  # 0.5%
+    cost_reduction_target: 0.20  # 20% cheaper
+    
+  unified_plugin_host:
+    cold_start_p95_max: 0.2  # seconds
+    block_rate_target: 1.0  # 100%
+    
+  safety:
+    block_rate_target: 0.95  # 95%
+    detection_latency_max: 0.2  # seconds
+    
+  ui:
+    tti_p95_max: 0.6  # seconds
+    chart_render_max: 1.5  # seconds
+
+# Monitoring and metrics
+monitoring:
+  prometheus_url: "http://localhost:9090"
+  grafana_url: "http://localhost:3001"
+  grafana_token: ""  # Set via environment variable
+  
+# Security and compliance
+security:
+  cosign_key_path: "./keys/cosign.key"
+  cosign_public_key_path: "./keys/cosign.pub"
+  opa_policy_path: "./policies/"
+  
+# Datasets
+datasets:
+  swe_bench_path: "./datasets/swe_bench/"
+  red_team_prompts: "./datasets/red_team_prompts.json"
+  qa_questions: "./datasets/qa_questions.json"
+  
+# Artifacts and reporting
+artifacts:
+  base_path: "../artifacts"
+  retention_days: 30
+  include_videos: true
+  include_screenshots: true

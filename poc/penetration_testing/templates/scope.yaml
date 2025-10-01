@@ -1,0 +1,177 @@
+# VORTEX Penetration Testing Scope
+# Define the scope of penetration testing activities
+
+# Test environment configuration
+environment:
+  name: "VORTEX Development"
+  type: "development"
+  location: "cloud"
+  access_method: "vpn"
+
+# In-scope targets
+in_scope:
+  web_applications:
+    - "https://api.vortex.ai"
+    - "https://console.vortex.ai"
+    - "https://admin.vortex.ai"
+    - "https://docs.vortex.ai"
+  
+  api_endpoints:
+    - "https://api.vortex.ai/v1/*"
+    - "https://mcp.vortex.ai/*"
+    - "https://rag.vortex.ai/*"
+    - "https://router.vortex.ai/*"
+    - "https://auth.vortex.ai/*"
+  
+  infrastructure:
+    - "Kubernetes cluster (vortex-dev)"
+    - "Container registry (ghcr.io/vortex)"
+    - "Monitoring systems (Prometheus, Grafana)"
+    - "Logging systems (ELK stack)"
+  
+  network_ranges:
+    - "10.0.0.0/8"
+    - "172.16.0.0/12"
+    - "192.168.0.0/16"
+  
+  cloud_resources:
+    - "AWS S3 buckets"
+    - "AWS RDS instances"
+    - "AWS Lambda functions"
+    - "Azure Storage accounts"
+    - "Google Cloud Storage buckets"
+
+# Out-of-scope targets
+out_of_scope:
+  production_systems:
+    - "Production data"
+    - "Customer information"
+    - "Live user accounts"
+    - "Production databases"
+  
+  internal_networks:
+    - "Corporate network"
+    - "Employee workstations"
+    - "Internal servers"
+    - "VPN infrastructure"
+  
+  third_party_services:
+    - "External APIs"
+    - "Third-party integrations"
+    - "CDN services"
+    - "DNS providers"
+
+# Testing parameters
+testing:
+  duration: "10 business days"
+  hours: "09:00-21:00 IST"
+  timezone: "Asia/Kolkata"
+  
+  allowed_methods:
+    - "GET"
+    - "POST"
+    - "PUT"
+    - "DELETE"
+    - "PATCH"
+    - "HEAD"
+    - "OPTIONS"
+  
+  prohibited_actions:
+    - "Denial of service attacks"
+    - "Data exfiltration outside test environment"
+    - "Social engineering attacks"
+    - "Physical security testing"
+    - "Social media reconnaissance"
+  
+  data_handling:
+    - "Use synthetic test data only"
+    - "No real customer data"
+    - "No production data access"
+    - "Secure data disposal after testing"
+
+# Contact information
+contacts:
+  primary: "secops@vortex.ai"
+  secondary: "security@vortex.ai"
+  emergency: "+91-XXXXXXXXXX"
+  project_manager: "pm@vortex.ai"
+
+# Reporting requirements
+reporting:
+  daily_standup: "09:00 IST"
+  mid_engagement: "Day 5"
+  final_report: "Day 10"
+  
+  deliverables:
+    - "Executive summary"
+    - "Technical report"
+    - "Vulnerability database"
+    - "Remediation guide"
+    - "Compliance assessment"
+
+# Compliance requirements
+compliance:
+  standards:
+    - "OWASP Top 10"
+    - "NIST Cybersecurity Framework"
+    - "SOC 2 Type II"
+    - "ISO 27001"
+    - "PCI DSS"
+  
+  regulations:
+    - "GDPR"
+    - "CCPA"
+    - "HIPAA"
+    - "SOX"
+
+# Risk assessment
+risk_levels:
+  critical: "Immediate threat to system security"
+  high: "Significant security risk requiring urgent attention"
+  medium: "Moderate security risk with limited impact"
+  low: "Minor security issue with minimal impact"
+  info: "Informational finding with no direct security impact"
+
+# Vulnerability classification
+vulnerability_types:
+  injection:
+    - "SQL Injection"
+    - "NoSQL Injection"
+    - "Command Injection"
+    - "LDAP Injection"
+    - "XPath Injection"
+  
+  authentication:
+    - "Authentication Bypass"
+    - "Session Management"
+    - "Password Policy"
+    - "Multi-Factor Authentication"
+    - "Account Lockout"
+  
+  authorization:
+    - "Privilege Escalation"
+    - "Horizontal Privilege Escalation"
+    - "Vertical Privilege Escalation"
+    - "IDOR (Insecure Direct Object Reference)"
+    - "RBAC Bypass"
+  
+  data_protection:
+    - "Data Encryption"
+    - "Data Leakage"
+    - "Sensitive Data Exposure"
+    - "Data Anonymization"
+    - "Data Retention"
+  
+  infrastructure:
+    - "Container Security"
+    - "Kubernetes Security"
+    - "Cloud Security"
+    - "Network Security"
+    - "DNS Security"
+  
+  supply_chain:
+    - "Image Security"
+    - "Dependency Security"
+    - "Build Security"
+    - "Attestation Security"
+    - "Provenance Security"
